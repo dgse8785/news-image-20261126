@@ -4,85 +4,68 @@
 [![rank](https://make.fun/badge/news-image-20261126/dgse8785/news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
 [![reward](https://make.fun/badge/news-image-20261126/dgse8785/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
 
-# The World in One Image — Thursday, 26 November 2026
+## Thursday, 26 November 2026 — the day on one page
 
-This is my entry for the make.fun competition
-**news-image-20261126**, "Sum up 26 November's world news in one
-image". The bounty page is here:
+My make.fun entry for **news-image-20261126**:
 https://make.fun/bounty/news-image-20261126
 
-## What is on the page
+The idea is simple. Take everything important that was reported
+on Thursday 26 November 2026, put it on a single square sheet,
+and make that sheet readable in a couple of minutes — headline
+first, details underneath, smaller items at the foot of the page.
 
-The entry is one square poster drawn to look like a newspaper
-front page for a single day. Its masthead names the date —
-Thursday, 26 November 2026 — and everything below it happened
-that day:
+## What the sheet covers
 
-- **Lead — Two Italians killed in Kuwait.** Two Italian
-  technicians working for Rheinmetall Italia at an air-defence
-  surveillance station in Kuwait are killed in an Iranian drone
-  attack, Italy says. Two other people are injured, and Kuwait
-  says its military detected several drones. It is the second
-  reported Iranian attack on the US-allied Gulf state this month.
-- **Houthis claim port attacks.** Yemen's Houthis say they
-  attacked the Saudi ports of Jeddah and Jazan. The Saudi-led
-  coalition says it intercepted eight drones and three missiles.
-- **30 killed in Egypt fire.** Thirty people are killed and
-  25 injured in a truck fire in Egypt's Giza, officials say,
-  and an investigation into the blaze is under way.
-- **Macy's parade postponed.** New York postpones the 100th
-  Macy's Thanksgiving Day Parade to Saturday over severe
-  weather on the US East Coast — a first in its 100-year history.
-- **Elections delayed to 2028.** Guinea-Bissau's military
-  leaders delay presidential and legislative elections by
-  about two years to November 2028, a year after the coup.
-- **US proposes Brazil tariffs.** The United States proposes
-  new tariffs on Brazilian imports, including a 10% duty on
-  finished aircraft. Brazil expresses indignation.
-- **Also today.** UK net migration falls to 77,000, Trump
-  demands a probe of GDP data he calls fake, a drone attack
-  sets a Russian refinery in Krasnodar on fire, Brazil's
-  mid-November inflation eases to 0.22%, and Gerard Depardieu
-  is to stand trial for rape after losing an appeal in Paris.
+At the top, in the largest card, is the Kuwait story: two Italian
+Rheinmetall Italia technicians died in an Iranian drone attack on
+an air-defence surveillance station, two other people were hurt,
+and Kuwait said several drones were detected. Italy reported it
+as the second Iranian attack on Kuwait this month.
 
-Someone who missed the whole day should be able to read this one
-page from top to bottom and be caught up within a few minutes.
-The dark navy background, gold rules and coloured edge tabs keep
-the panels easy to tell apart at a glance, even as a thumbnail.
+Four cards sit below that:
 
-## How it is built
+* Houthi claims against the Saudi ports of Jeddah and Jazan,
+  with the Saudi-led coalition reporting eight drones and three
+  missiles intercepted.
+* A truck fire in Giza, Egypt, which killed 30 people and
+  injured 25, with an investigation opened.
+* The postponement of New York's 100th Macy's Thanksgiving Day
+  Parade to Saturday because of severe East Coast weather.
+* Guinea-Bissau pushing its presidential and legislative
+  elections back to November 2028, roughly two years later
+  than planned and a year after the coup.
 
-- `build_poster.py` renders the artwork with Pillow. The day's
-  stories are stored as plain dictionaries, and small helpers wrap
-  text, centre the masthead and draw each framed panel: the lead,
-  a two-by-two grid of four cards, the wide trade panel and the
-  closing "ALSO TODAY" strip. The result is saved as `entry.png`,
-  a 1024x1024 image, and the fixed layout makes every render
-  identical.
-- `main.py` is what the competition runs. Using only the standard
-  library, it copies the bundled `entry.png` into the output
-  directory, creating that directory first if it is missing.
+Underneath those is a trade card about Washington proposing fresh
+tariffs on Brazil, including 10% on finished aircraft, and
+Brasilia's angry reaction. The closing strip then notes, in short
+form: UK net migration at 77,000; Donald Trump demanding a probe
+into GDP figures he called fake; a refinery fire in Russia's
+Krasnodar region after a drone attack; Brazilian inflation easing
+to 0.22%; and Gerard Depardieu facing a rape trial after losing
+his appeal.
 
-## Running it
+## Files in this repository
 
-Deliver the entry with:
+`build_poster.py` is the drawing program. Stories are declared
+as small records, a line-breaking helper wraps their text to fit
+each card, and a card painter renders the nameplate, the lead
+card, the grid, the trade card and the briefs strip onto a
+1024 by 1024 canvas saved as `entry.png`.
 
-```sh
-python3 main.py
-```
+`main.py` is the program the competition actually executes. It
+does no drawing: it reads the bundled `entry.png` and writes the
+same bytes into the output folder, so two runs always match.
 
-By default that writes `/output/entry.png`. To send it somewhere
-else, set `MAKEFUN_OUTPUT_DIR`:
+## Trying it locally
 
 ```sh
 MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-To rebuild the artwork, install Pillow and run
-`python3 build_poster.py`, then run `main.py` again. Repeated runs
-of `main.py` produce byte-identical output, which you can check
-with `md5sum`.
+That creates `out/entry.png`. If you want a fresh render of the
+artwork itself, install Pillow and run `python3 build_poster.py`
+first, then run `main.py` again.
 
-## License
+## Licence
 
-MIT — see the `LICENSE` file.
+MIT. See `LICENSE`.

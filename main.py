@@ -1,38 +1,49 @@
 #!/usr/bin/env python3
-"""Entry point for the 26 November 2026 news poster.
+"""
+Deliver the finished poster for 26 November 2026.
 
-The competition harness runs this file and expects the finished
-poster to appear in its output directory.  The poster itself is
-bundled next to this script as entry.png, so the job here is a
-faithful copy: locate the bundled file, make sure the destination
-directory exists, and copy the bytes across without modification.
-Only the Python standard library is used, and because the source
-image never changes, every run delivers exactly the same file.
+What the grading harness expects is very small: a file called
+entry.png appearing inside its output folder.  The artwork is
+already rendered and stored beside this script, so delivery is
+just moving those bytes across unchanged.  I use pathlib here
+and read/write the bytes directly, which guarantees the copy is
+exact and that repeated deliveries produce identical files.
+No third-party packages are involved.
 """
 
 import os
-import shutil
+from pathlib import Path
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(SCRIPT_DIR, "entry.png")
-DEFAULT_DIR = "/output"
-ENV_VAR = "MAKEFUN_OUTPUT_DIR"
-
-
-def output_dir():
-    chosen = os.environ.get(ENV_VAR, "").strip()
-    return chosen if chosen else DEFAULT_DIR
+POSTER_NAME = "entry.png"
+FALLBACK_OUTPUT = Path("/output")
+ENV_KEY = "MAKEFUN_OUTPUT_DIR"
 
 
-def main():
-    # Create the output folder if needed, then copy the poster.
-    folder = output_dir()
-    os.makedirs(folder, exist_ok=True)
-    destination = os.path.join(folder, "entry.png")
-    shutil.copyfile(SOURCE, destination)
-    print("Entry delivered to", destination)
-    return destination
+def destination_folder():
+    from_env = os.getenv(ENV_KEY)
+    if from_env and from_env.strip():
+        return Path(from_env.strip())
+    return FALLBACK_OUTPUT
+
+
+def deliver_poster():
+    # Revision after the first local run: resolve the script folder
+    # once, read the poster a single time, and only then create the
+    # destination - so a missing poster fails before any folder is
+    # created in the harness output area.
+    here = Path(__file__).resolve().parent
+    source_bytes = (here / POSTER_NAME).read_bytes()
+    folder = destination_folder()
+    folder.mkdir(parents=True, exist_ok=True)
+    target_path = folder / POSTER_NAME
+    target_path.write_bytes(source_bytes)
+    return target_path
+
+
+def run():
+    placed = deliver_poster()
+    print(f"Poster placed at {placed}")
 
 
 if __name__ == "__main__":
-    main()
+    run()
